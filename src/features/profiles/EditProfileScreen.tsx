@@ -64,7 +64,7 @@ export function EditProfileScreen({ navigation, route }: EditProfileScreenProps)
               await deleteProfile(profileId);
               await refreshProgress();
               if (profiles.length <= 1) {
-                navigation.replace('ProfileSetup');
+                navigation.replace('AddChildProfile');
               } else {
                 navigation.goBack();
               }

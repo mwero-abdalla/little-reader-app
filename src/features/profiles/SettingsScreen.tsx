@@ -15,13 +15,17 @@ export function SettingsScreen({ navigation }: SettingsScreenProps) {
   const { theme, toggleTheme } = useTheme();
 
   const handleSwitchProfile = () => {
-    navigation.navigate('ProfileSelection');
+    navigation.navigate('ChildProfileSelection');
   };
 
   const handleEditProfile = () => {
     if (activeProfile) {
       navigation.navigate('EditProfile', { profileId: activeProfile.id });
     }
+  };
+
+  const handleAddChild = () => {
+    navigation.navigate('AddChildProfile');
   };
 
   const handleResetData = () => {
@@ -74,9 +78,9 @@ export function SettingsScreen({ navigation }: SettingsScreenProps) {
             <Text style={styles.menuArrow}>→</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity style={[styles.menuItem, { backgroundColor: theme.colors.card }]} onPress={() => navigation.navigate('ProfileSetup')}>
+          <TouchableOpacity style={[styles.menuItem, { backgroundColor: theme.colors.card }]} onPress={handleAddChild}>
             <Text style={styles.menuIcon}>➕</Text>
-            <Text style={[styles.menuText, { color: theme.colors.text }]}>Add New Profile</Text>
+            <Text style={[styles.menuText, { color: theme.colors.text }]}>Add Child Profile</Text>
             <Text style={styles.menuArrow}>→</Text>
           </TouchableOpacity>
         </View>
