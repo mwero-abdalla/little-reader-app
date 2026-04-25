@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '../utils/generateId';
 import { Story } from '../types';
 import { storage } from '../database';
 import { useProfiles } from './ProfileContext';
@@ -52,7 +52,7 @@ export function StoriesProvider({ children }: StoriesProviderProps) {
     const wordCount = content.trim().split(/\s+/).filter(w => w.length > 0).length;
     
     const newStory: Story = {
-      id: uuidv4(),
+      id: generateId(),
       profileId: activeProfile.id,
       title: title.trim(),
       content: content,

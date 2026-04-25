@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '../utils/generateId';
 import { Profile } from '../types';
 import { storage } from '../database';
 
@@ -66,7 +66,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
 
   const addProfile = useCallback(async (name: string, avatar?: string, color?: string): Promise<Profile> => {
     const newProfile: Profile = {
-      id: uuidv4(),
+      id: generateId(),
       name: name.trim(),
       avatar: avatar || '👤',
       color: color || '#f59e0b',
@@ -83,7 +83,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
     setActiveProfileState(newProfile);
 
     const initialProgress = {
-      id: uuidv4(),
+      id: generateId(),
       profileId: newProfile.id,
       wordsRead: 0,
       storiesCompleted: 0,

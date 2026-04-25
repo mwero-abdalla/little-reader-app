@@ -6,7 +6,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../types';
 import { SAMPLE_STORIES } from '../../data/sampleStories';
 import { storage } from '../../database';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '../../utils/generateId';
 
 type LibraryScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'MainTabs'>;
@@ -28,7 +28,7 @@ export function LibraryScreen({ navigation }: LibraryScreenProps) {
     if (!activeProfile) return;
     
     const sampleStoriesToAdd = SAMPLE_STORIES.map(s => ({
-      id: uuidv4(),
+      id: generateId(),
       profileId: activeProfile.id,
       title: s.title,
       content: s.content,

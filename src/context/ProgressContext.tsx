@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '../utils/generateId';
 import { Progress, Achievement } from '../types';
 import { storage } from '../database';
 import { useProfiles } from './ProfileContext';
@@ -48,7 +48,7 @@ export function ProgressProvider({ children }: ProgressProviderProps) {
       const loadedProgress = await storage.getProgress(activeProfile.id);
       if (!loadedProgress) {
         const newProgress: Progress = {
-          id: uuidv4(),
+          id: generateId(),
           profileId: activeProfile.id,
           wordsRead: 0,
           storiesCompleted: 0,
@@ -167,7 +167,7 @@ export function ProgressProvider({ children }: ProgressProviderProps) {
     if (unlockedAchievements.length > 0) {
       const newAchievements: Achievement[] = unlockedAchievements.map(a => ({
         ...a,
-        id: uuidv4(),
+        id: generateId(),
         profileId: activeProfile.id,
         unlockedAt: Date.now(),
       }));

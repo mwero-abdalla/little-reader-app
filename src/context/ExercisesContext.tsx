@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '../utils/generateId';
 import { Exercise, ExerciseType } from '../types';
 import { storage } from '../database';
 import { useProfiles } from './ProfileContext';
@@ -41,7 +41,7 @@ function generateMockExercises(storyId: string, profileId: string, content: stri
     const options = [...others, correct].sort(() => Math.random() - 0.5);
     
     exercises.push({
-      id: uuidv4(),
+      id: generateId(),
       profileId,
       storyId,
       type: 'fill_blank',
@@ -78,7 +78,7 @@ function generateMockExercises(storyId: string, profileId: string, content: stri
           .map(p => p[1]);
         
         exercises.push({
-          id: uuidv4(),
+          id: generateId(),
           profileId,
           storyId,
           type: 'match',
@@ -97,7 +97,7 @@ function generateMockExercises(storyId: string, profileId: string, content: stri
     const correct = pronunciations[0];
     
     exercises.push({
-      id: uuidv4(),
+      id: generateId(),
       profileId,
       storyId,
       type: 'pronunciation',
