@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, Rea
 import { generateId } from '../utils/generateId';
 import { Profile } from '../types';
 import { storage } from '../database';
+import { useParent } from './ParentContext';
 
 interface ProfileContextType {
   profiles: Profile[];
@@ -9,7 +10,7 @@ interface ProfileContextType {
   isLoading: boolean;
   setActiveProfile: (profileId: string) => Promise<void>;
   addProfile: (name: string, avatar?: string, color?: string) => Promise<Profile>;
-  updateProfile: (profileId: string, updates: Partial<Omit<Profile, 'id' | 'createdAt'>>) => Promise<void>;
+  updateProfile: (profileId: string, updates: Partial<Omit<Profile, 'id' | 'createdAt' | 'parentId'>>) => Promise<void>;
   deleteProfile: (profileId: string) => Promise<void>;
   refreshProfiles: () => Promise<void>;
 }
@@ -21,26 +22,30 @@ interface ProfileProviderProps {
 }
 
 export function ProfileProvider({ children }: ProfileProviderProps) {
+  const { parent } = useParent();
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [activeProfile, setActiveProfileState] = useState<Profile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshProfiles = useCallback(async () => {
     try {
-      const loadedProfiles = await storage.getProfiles();
-      setProfiles(loadedProfiles);
+      const allProfiles = await storage.getProfiles();
+      const parentProfiles = parent ? allProfiles.filter(p => p.parentId === parent.id) : [];
+      setProfiles(parentProfiles);
 
       const activeId = await storage.getActiveProfileId();
-      if (activeId && loadedProfiles.length > 0) {
-        const profile = loadedProfiles.find(p => p.id === activeId);
+      if (activeId && parentProfiles.length > 0) {
+        const profile = parentProfiles.find(p => p.id === activeId);
         if (profile) {
           setActiveProfileState(profile);
         }
+      } else {
+        setActiveProfileState(null);
       }
     } catch (error) {
       console.error('Error refreshing profiles:', error);
     }
-  }, []);
+  }, [parent]);
 
   useEffect(() => {
     const initializeProfiles = async () => {
@@ -60,25 +65,24 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       }
     } catch (error) {
       console.error('Error setting active profile:', error);
-      throw error;
     }
   }, [profiles]);
 
   const addProfile = useCallback(async (name: string, avatar?: string, color?: string): Promise<Profile> => {
     const newProfile: Profile = {
       id: generateId(),
+      parentId: parent?.id || '',
       name: name.trim(),
       avatar: avatar || '👤',
       color: color || '#f59e0b',
       createdAt: Date.now(),
     };
 
-    setProfiles(prev => {
-      const updated = [...prev, newProfile];
-      storage.saveProfiles(updated).catch(console.error);
-      return updated;
-    });
-
+    const allProfiles = await storage.getProfiles();
+    const updatedProfiles = [...allProfiles, newProfile];
+    await storage.saveProfiles(updatedProfiles);
+    
+    setProfiles(prev => [...prev, newProfile]);
     await storage.setActiveProfileId(newProfile.id);
     setActiveProfileState(newProfile);
 
@@ -96,51 +100,55 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
     await storage.saveProgress(newProfile.id, initialProgress);
 
     return newProfile;
-  }, []);
+  }, [parent]);
 
-  const updateProfile = useCallback(async (profileId: string, updates: Partial<Omit<Profile, 'id' | 'createdAt'>>) => {
+  const updateProfile = useCallback(async (profileId: string, updates: Partial<Omit<Profile, 'id' | 'createdAt' | 'parentId'>>) => {
     try {
-      const updatedProfiles = profiles.map(p => {
+      const allProfiles = await storage.getProfiles();
+      const updatedProfiles = allProfiles.map(p => {
         if (p.id === profileId) {
           return { ...p, ...updates };
         }
         return p;
       });
       await storage.saveProfiles(updatedProfiles);
-      setProfiles(updatedProfiles);
+      
+      const parentProfiles = parent ? updatedProfiles.filter(p => p.parentId === parent.id) : [];
+      setProfiles(parentProfiles);
 
       if (activeProfile?.id === profileId) {
-        const updated = updatedProfiles.find(p => p.id === profileId);
+        const updated = parentProfiles.find(p => p.id === profileId);
         if (updated) {
           setActiveProfileState(updated);
         }
       }
     } catch (error) {
       console.error('Error updating profile:', error);
-      throw error;
     }
-  }, [profiles, activeProfile]);
+  }, [parent, activeProfile]);
 
   const deleteProfile = useCallback(async (profileId: string) => {
     try {
-      const updatedProfiles = profiles.filter(p => p.id !== profileId);
+      const allProfiles = await storage.getProfiles();
+      const updatedProfiles = allProfiles.filter(p => p.id !== profileId);
       await storage.saveProfiles(updatedProfiles);
       await storage.deleteProfileData(profileId);
-      setProfiles(updatedProfiles);
+      
+      const parentProfiles = parent ? updatedProfiles.filter(p => p.parentId === parent.id) : [];
+      setProfiles(parentProfiles);
 
       if (activeProfile?.id === profileId) {
-        if (updatedProfiles.length > 0) {
-          await storage.setActiveProfileId(updatedProfiles[0].id);
-          setActiveProfileState(updatedProfiles[0]);
+        if (parentProfiles.length > 0) {
+          await storage.setActiveProfileId(parentProfiles[0].id);
+          setActiveProfileState(parentProfiles[0]);
         } else {
           setActiveProfileState(null);
         }
       }
     } catch (error) {
       console.error('Error deleting profile:', error);
-      throw error;
     }
-  }, [profiles, activeProfile]);
+  }, [parent, activeProfile]);
 
   return (
     <ProfileContext.Provider
