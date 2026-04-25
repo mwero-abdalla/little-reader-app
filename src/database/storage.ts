@@ -26,7 +26,6 @@ export const storage = {
       await AsyncStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(profiles));
     } catch (error) {
       console.error('Error saving profiles:', error);
-      throw error;
     }
   },
 

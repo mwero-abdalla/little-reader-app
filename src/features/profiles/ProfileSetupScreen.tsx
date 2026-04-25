@@ -33,9 +33,12 @@ export function ProfileSetupScreen({ navigation }: ProfileSetupScreenProps) {
     }
 
     try {
-      await addProfile(trimmedName, avatar, color);
+      console.log('Creating profile with:', { name: trimmedName, avatar, color });
+      const result = await addProfile(trimmedName, avatar, color);
+      console.log('Profile created successfully:', result);
       navigation.replace('MainTabs');
     } catch (err) {
+      console.error('Failed to create profile:', err);
       setError('Failed to create profile. Please try again.');
     }
   };

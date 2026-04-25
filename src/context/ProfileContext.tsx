@@ -73,9 +73,11 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       createdAt: Date.now(),
     };
 
-    const updatedProfiles = [...profiles, newProfile];
-    await storage.saveProfiles(updatedProfiles);
-    setProfiles(updatedProfiles);
+    setProfiles(prev => {
+      const updated = [...prev, newProfile];
+      storage.saveProfiles(updated).catch(console.error);
+      return updated;
+    });
 
     await storage.setActiveProfileId(newProfile.id);
     setActiveProfileState(newProfile);
@@ -94,7 +96,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
     await storage.saveProgress(newProfile.id, initialProgress);
 
     return newProfile;
-  }, [profiles]);
+  }, []);
 
   const updateProfile = useCallback(async (profileId: string, updates: Partial<Omit<Profile, 'id' | 'createdAt'>>) => {
     try {
