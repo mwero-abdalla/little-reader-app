@@ -38,7 +38,7 @@ export function CardContent({ children, style }: CardContentProps) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#ffffff',
-    borderRadius: '2xl',
+    borderRadius: 24,
     padding: 16,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

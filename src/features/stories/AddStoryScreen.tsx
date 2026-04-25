@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   importButton: {
     flex: 1,
     backgroundColor: '#ffffff',
-    borderRadius: '2xl',
+    borderRadius: 24,
     padding: 20,
     alignItems: 'center',
     borderWidth: 2,

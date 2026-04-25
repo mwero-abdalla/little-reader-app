@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   filterButton: {
     paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: '2xl',
+    borderRadius: 24,
     backgroundColor: '#f3f4f6',
   },
   activeFilter: {
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
   },
   storyCard: {
     backgroundColor: '#ffffff',
-    borderRadius: '2xl',
+    borderRadius: 24,
     padding: 16,
     marginBottom: 16,
     borderLeftWidth: 4,
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f59e0b',
     paddingVertical: 12,
     paddingHorizontal: 24,
-    borderRadius: '2xl',
+    borderRadius: 24,
   },
   addStoryText: {
     color: '#ffffff',

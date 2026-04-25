@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     width: 140,
     height: 160,
     backgroundColor: '#ffffff',
-    borderRadius: '2xl',
+    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 3,

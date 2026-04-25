@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 24,
     backgroundColor: '#ecfdf5',
-    borderRadius: '2xl',
+    borderRadius: 24,
   },
   completedIcon: {
     fontSize: 48,

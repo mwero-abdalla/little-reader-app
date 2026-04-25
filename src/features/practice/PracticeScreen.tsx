@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   storyCard: {
     backgroundColor: '#ffffff',
-    borderRadius: '2xl',
+    borderRadius: 24,
     padding: 16,
     marginBottom: 16,
     borderLeftWidth: 4,
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#14b8a6',
     paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: '2xl',
+    borderRadius: 24,
   },
   practiceButtonText: {
     color: '#ffffff',
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f59e0b',
     paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: '2xl',
+    borderRadius: 24,
   },
   generateButtonText: {
     color: '#ffffff',
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f59e0b',
     paddingVertical: 12,
     paddingHorizontal: 24,
-    borderRadius: '2xl',
+    borderRadius: 24,
   },
   goToLibraryText: {
     color: '#ffffff',

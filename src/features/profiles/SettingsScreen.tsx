@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   profileCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: '2xl',
+    borderRadius: 24,
     padding: 16,
     gap: 12,
   },
@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
   editButton: {
     paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: 'xl',
+    borderRadius: 12,
   },
   editButtonText: {
     fontWeight: '600',
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 'xl',
+    borderRadius: 12,
     padding: 16,
     marginBottom: 8,
     gap: 12,
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     color: '#9ca3af',
   },
   aboutCard: {
-    borderRadius: '2xl',
+    borderRadius: 24,
     padding: 16,
     alignItems: 'center',
   },
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   dangerItem: {
-    borderRadius: 'xl',
+    borderRadius: 12,
     padding: 16,
     alignItems: 'center',
   },

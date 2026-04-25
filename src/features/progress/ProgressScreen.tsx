@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#ffffff',
-    borderRadius: 'xl',
+    borderRadius: 12,
     padding: 16,
     gap: 12,
   },
