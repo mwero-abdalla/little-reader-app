@@ -1,5 +1,13 @@
+export interface Parent {
+  id: string;
+  name: string;
+  pin: string;
+  createdAt: number;
+}
+
 export interface Profile {
   id: string;
+  parentId: string;
   name: string;
   avatar?: string;
   color?: string;
@@ -58,8 +66,11 @@ export type ExerciseType = 'fill_blank' | 'match' | 'pronunciation';
 export type SourceType = 'text' | 'pdf' | 'docx';
 
 export type RootStackParamList = {
-  ProfileSetup: undefined;
-  ProfileSelection: undefined;
+  ParentSetup: undefined;
+  ParentLogin: undefined;
+  ParentDashboard: undefined;
+  AddChildProfile: undefined;
+  ChildProfileSelection: undefined;
   MainTabs: undefined;
   Reading: { storyId: string };
   ReadingContent: { storyId: string };

@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Profile, Story, Exercise, Progress, Achievement } from '../types';
+import { Parent, Profile, Story, Exercise, Progress, Achievement } from '../types';
 
 const STORAGE_KEYS = {
+  PARENT: 'parent',
   PROFILES: 'profiles',
   ACTIVE_PROFILE_ID: 'activeProfileId',
   STORIES: (profileId: string) => `stories:${profileId}`,
@@ -11,6 +12,24 @@ const STORAGE_KEYS = {
 };
 
 export const storage = {
+  async getParent(): Promise<Parent | null> {
+    try {
+      const data = await AsyncStorage.getItem(STORAGE_KEYS.PARENT);
+      return data ? JSON.parse(data) : null;
+    } catch (error) {
+      console.error('Error getting parent:', error);
+      return null;
+    }
+  },
+
+  async saveParent(parent: Parent): Promise<void> {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEYS.PARENT, JSON.stringify(parent));
+    } catch (error) {
+      console.error('Error saving parent:', error);
+    }
+  },
+
   async getProfiles(): Promise<Profile[]> {
     try {
       const data = await AsyncStorage.getItem(STORAGE_KEYS.PROFILES);
@@ -43,7 +62,6 @@ export const storage = {
       await AsyncStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE_ID, profileId);
     } catch (error) {
       console.error('Error setting active profile ID:', error);
-      throw error;
     }
   },
 
@@ -62,7 +80,6 @@ export const storage = {
       await AsyncStorage.setItem(STORAGE_KEYS.STORIES(profileId), JSON.stringify(stories));
     } catch (error) {
       console.error('Error saving stories:', error);
-      throw error;
     }
   },
 
@@ -81,7 +98,6 @@ export const storage = {
       await AsyncStorage.setItem(STORAGE_KEYS.EXERCISES(profileId, storyId), JSON.stringify(exercises));
     } catch (error) {
       console.error('Error saving exercises:', error);
-      throw error;
     }
   },
 
@@ -100,7 +116,6 @@ export const storage = {
       await AsyncStorage.setItem(STORAGE_KEYS.PROGRESS(profileId), JSON.stringify(progress));
     } catch (error) {
       console.error('Error saving progress:', error);
-      throw error;
     }
   },
 
@@ -119,7 +134,6 @@ export const storage = {
       await AsyncStorage.setItem(STORAGE_KEYS.ACHIEVEMENTS(profileId), JSON.stringify(achievements));
     } catch (error) {
       console.error('Error saving achievements:', error);
-      throw error;
     }
   },
 
@@ -130,7 +144,6 @@ export const storage = {
       await AsyncStorage.removeItem(STORAGE_KEYS.ACHIEVEMENTS(profileId));
     } catch (error) {
       console.error('Error deleting profile data:', error);
-      throw error;
     }
   },
 
@@ -146,7 +159,6 @@ export const storage = {
       }
     } catch (error) {
       console.error('Error clearing all data:', error);
-      throw error;
     }
   },
 };
