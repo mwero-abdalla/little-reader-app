@@ -4,8 +4,11 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Text, View, StyleSheet } from 'react-native';
 
-import { ProfileSelectionScreen } from '../features/profiles/ProfileSelectionScreen';
-import { ProfileSetupScreen } from '../features/profiles/ProfileSetupScreen';
+import { ParentSetupScreen } from '../features/profiles/ParentSetupScreen';
+import { ParentLoginScreen } from '../features/profiles/ParentLoginScreen';
+import { ParentDashboardScreen } from '../features/profiles/ParentDashboardScreen';
+import { AddChildProfileScreen } from '../features/profiles/AddChildProfileScreen';
+import { ChildProfileSelectionScreen } from '../features/profiles/ChildProfileSelectionScreen';
 import { EditProfileScreen } from '../features/profiles/EditProfileScreen';
 import { SettingsScreen } from '../features/profiles/SettingsScreen';
 import { LibraryScreen } from '../features/stories/LibraryScreen';
@@ -15,7 +18,7 @@ import { PracticeScreen } from '../features/practice/PracticeScreen';
 import { ExercisePracticeScreen } from '../features/practice/ExercisePracticeScreen';
 import { ProgressScreen } from '../features/progress/ProgressScreen';
 import { RootStackParamList, MainTabParamList } from '../types';
-import { useProfiles } from '../context';
+import { useParent } from '../context';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -79,7 +82,7 @@ function MainTabs() {
 }
 
 export function AppNavigator() {
-  const { profiles, activeProfile, isLoading } = useProfiles();
+  const { parent, isLoading } = useParent();
 
   if (isLoading) {
     return (
@@ -97,15 +100,17 @@ export function AppNavigator() {
           animation: 'slide_from_right',
         }}
       >
-        {profiles.length === 0 ? (
-          <Stack.Screen name="ProfileSetup" component={ProfileSetupScreen} />
-        ) : !activeProfile ? (
-          <Stack.Screen name="ProfileSelection" component={ProfileSelectionScreen} />
+        {!parent ? (
+          <>
+            <Stack.Screen name="ParentSetup" component={ParentSetupScreen} />
+            <Stack.Screen name="ParentLogin" component={ParentLoginScreen} />
+          </>
         ) : (
           <>
+            <Stack.Screen name="ParentDashboard" component={ParentDashboardScreen} />
+            <Stack.Screen name="AddChildProfile" component={AddChildProfileScreen} />
+            <Stack.Screen name="ChildProfileSelection" component={ChildProfileSelectionScreen} />
             <Stack.Screen name="MainTabs" component={MainTabs} />
-            <Stack.Screen name="ProfileSelection" component={ProfileSelectionScreen} />
-            <Stack.Screen name="ProfileSetup" component={ProfileSetupScreen} />
             <Stack.Screen name="EditProfile" component={EditProfileScreen} />
             <Stack.Screen name="AddStory" component={AddStoryScreen} />
             <Stack.Screen name="ReadingContent" component={ReadingContentScreen} />
