@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TextInput, Text, StyleSheet, ViewStyle } from 'react-native';
+import { View, TextInput, Text, StyleSheet, ViewStyle, KeyboardTypeOptions } from 'react-native';
 
 interface InputProps {
   value: string;
@@ -11,6 +11,7 @@ interface InputProps {
   style?: ViewStyle;
   error?: string;
   autoFocus?: boolean;
+  keyboardType?: KeyboardTypeOptions;
 }
 
 export function Input({
@@ -23,6 +24,7 @@ export function Input({
   style,
   error,
   autoFocus = false,
+  keyboardType = 'default',
 }: InputProps) {
   return (
     <View style={[styles.container, style]}>
@@ -41,6 +43,7 @@ export function Input({
         numberOfLines={numberOfLines}
         autoFocus={autoFocus}
         textAlignVertical={multiline ? 'top' : 'center'}
+        keyboardType={keyboardType}
       />
       {error && <Text style={styles.error}>{error}</Text>}
     </View>
