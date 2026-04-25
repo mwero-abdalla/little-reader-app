@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, SafeAreaView, Alert, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Alert, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useProfiles, useProgress } from '../../context';
 import { Button, Input, AvatarPicker, ColorPicker } from '../../components';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';

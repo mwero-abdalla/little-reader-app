@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, Animated } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useProfiles, useStories, useExercises, useProgress } from '../../context';
 import { Button } from '../../components';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
